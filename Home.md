@@ -225,7 +225,7 @@ Example:
    
   Check if the folder is created as "miniconda3" in /home/ubuntu/..
 
-## **12. Copy Nginx config file from root path to Nginx server location **
+## **12. Copy Nginx config file from root path to Nginx server location**
    
     cd /etc/nginx/sites-available
 
