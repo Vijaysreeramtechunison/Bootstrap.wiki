@@ -313,12 +313,12 @@ Example:
 
 ## **19. Data Migration** 
 
- 19.1- ## Connect to prod server and export from mongo:
+ ## 19.1 Connect to prod server and export from mongo:
 
     mongodump -d <database_name> -o <destination_path>
     mongodump -d snpvariant -o ./(Current location)
 
- 19.2- ## Import to dev instance:
+ ## 19.2 Import to dev instance:
     
     mongorestore -d <database_name> <directory_backup>
     mongorestore -d snpvariantcalling ./snpvariantcalling(export location file) 
