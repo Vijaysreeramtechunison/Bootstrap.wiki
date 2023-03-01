@@ -4,8 +4,8 @@
   Create root path: **`/mnt/disks/locidisk/projects/snpvariantcalling/version2`**
 
 
-## **2. insatll node  & NPM**
-   [Node](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-18-04 )
+## **2. Install node  & NPM**
+   [Refer Node](https://www.digitalocean.com/community/tutorials/how-to-install-node-js-on-ubuntu-18-04 )
 
     curl -sL https://deb.nodesource.com/setup_14.x | sudo -E bash - 
     sudo apt-get install -y nodejs 
@@ -18,7 +18,7 @@
     14.15.3 
 
 ## **3. Install Mongo DB**
- [Mongo DB](https://www.digitalocean.com/community/tutorials/how-to-install-mongodb-on-ubuntu-18-04-source)
+ [Refer Mongo DB](https://www.digitalocean.com/community/tutorials/how-to-install-mongodb-on-ubuntu-18-04-source)
 
     curl -fsSL https://www.mongodb.org/static/pgp/server-4.4.asc | sudo apt-key add - 
 
@@ -38,13 +38,13 @@
 
     sudo systemctl restart mongod
 
-## **4. Install node js PM2**
-[PM2](https://pm2.keymetrics.io/docs/usage/process-management/)
+## **4. Install PM2**
+[Refer PM2](https://pm2.keymetrics.io/docs/usage/process-management/)
 
     sudo npm install -g pm2
 
 ## **5. Install Nginx**
-[Nginx](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-20-04)
+[Refer Nginx](https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-20-04)
 
     sudo apt update
 
@@ -119,7 +119,7 @@
 Example:
 **`resultspath:"/mnt/disks/locidisk/projects/snpvariantcalling/version2/files/output"`**
 
-## 9.1.Angualr build
+## 9.1.Angular build
 
    1. Open environment.prod.ts 
 
@@ -131,11 +131,7 @@ Example:
 
 ## 9.2.API build
 
-   1. open server.js
-
-	   change the port 
-	
-   2. open **`api/app/config/API.config`**
+   1. open **`api/app/config/API.config`** and change the path to root path for following fields
 
 	  * uploadpath
 	  * resultspath
@@ -143,7 +139,7 @@ Example:
 	  * Deployment_Environment
 	  * PORT
 	
-   3. open **`api/app/config/db.config`**
+   2. open **`api/app/config/db.config`** and change the database name
 
 	   module.exports = {
 	     url: "mongodb://localhost:27017/snpvariantcalling"
@@ -151,21 +147,21 @@ Example:
 
 ## 9.3.Scheduler build
 
-   1. open **`scheduler/config/API.config.js`**
+   1. open **`scheduler/config/API.config.js`** and change the path to root path for following fields
    
 	   * resultspath
 	   * shell_scriptPath
 	   * baseAPIurl
 	   * Deployment_Environment
 
-   2. open **`scheduler/config/db.config`**
+   2. open **`scheduler/config/db.config`** and change the database name
 
 	   module.exports = {
 	     url: "mongodb://localhost:27017/snpvariantcalling"
 	   };
 ## 9.4.Worker build
 
-   1. open **`worker/config/API.config.js`**
+   1. open **`worker/config/API.config.js`** and change the path to root path for following fields
 
 	   * resultspath
 	   * shell_scriptPath
@@ -209,12 +205,12 @@ Example:
             unset __conda_setup
     `+ "\n")
 
-## **10. File import**
+## **10. File import by Filezilla**
 
 1. Import all the files to the path: `mnt/disks/locidisk/projects/snpvariantcalling/versison2/`
 
 
-2. Add folder
+2. Add folder in root path 
     ```
     mkdir files
     cd files
@@ -229,7 +225,7 @@ Example:
    
   Check if the folder is created as "miniconda3" in /home/ubuntu/..
 
-## **12. Nginx config file location**
+## **12. Copy Nginx config file from root path to Nginx server location **
    
     cd /etc/nginx/sites-available
 
